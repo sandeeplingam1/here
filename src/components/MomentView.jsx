@@ -243,11 +243,11 @@ function MomentView({ socket, moment, presences, deviceId, onLeave, onSwitchMode
     }
 
     const getTimePhrase = (seconds) => {
-        if (seconds === null) return 'a moment is unfolding'
-        if (seconds > 600) return 'a moment is unfolding'
-        if (seconds > 300) return 'the moment continues'
-        if (seconds > 60) return 'time is gentle here'
-        return 'the moment will soon pass'
+        if (seconds === null) return 'Connecting...'
+        if (seconds > 600) return 'Session Active'
+        if (seconds > 300) return 'Session Active'
+        if (seconds > 60) return 'Closing Soon'
+        return 'Session Ending'
     }
 
     const momentPresences = presences.filter(p => p.momentId === moment?.id && p.deviceId !== deviceId)
@@ -265,27 +265,27 @@ function MomentView({ socket, moment, presences, deviceId, onLeave, onSwitchMode
                     <button
                         className="icon-button mode-button"
                         onClick={() => onSwitchMode('dream')}
-                        title="enter dream state"
+                        title="Low Power Mode"
                     >
-                        🌙
+                        NIGHT
                     </button>
                     <button
                         className={`icon-button heart-button ${isConnectingHeart ? 'active' : ''}`}
                         onClick={toggleHeartConnection}
-                        title="broadcast heartbeat"
+                        title="Heart Rate Monitor"
                     >
-                        💓
+                        BPM
                     </button>
                     <button
                         className={`icon-button capture-button ${isCapturing ? 'loading' : ''}`}
                         onClick={handleCapture}
-                        title="capture soul artifact"
+                        title="Save Snapshot"
                         disabled={isCapturing}
                     >
-                        {isCapturing ? '✨' : '📸'}
+                        {isCapturing ? '...' : 'SAVE'}
                     </button>
                     <button className="leave-button" onClick={onLeave}>
-                        leave
+                        Exit
                     </button>
                 </div>
             </div>
@@ -321,7 +321,7 @@ function MomentView({ socket, moment, presences, deviceId, onLeave, onSwitchMode
                     />
                 ))}
                 {momentPresences.length === 0 && (
-                    <p className="no-one-yet">holding space</p>
+                    <p className="no-one-yet">Waiting for users...</p>
                 )}
             </div>
 
@@ -355,7 +355,7 @@ function MomentView({ socket, moment, presences, deviceId, onLeave, onSwitchMode
                     type="text"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="presence is enough"
+                    placeholder="Type a message..."
                     maxLength={200}
                 />
                 {inputValue.trim() && (

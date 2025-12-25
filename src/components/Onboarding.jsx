@@ -24,29 +24,29 @@ const Onboarding = ({ onComplete }) => {
         <div className={`onboarding-container ${isExiting ? 'fade-out' : ''}`}>
             <div className="onboarding-content">
                 <p className={`line ${step >= 0 ? 'visible' : ''}`}>
-                    here, there is no history.
+                    No history.
                 </p>
                 <p className={`line ${step >= 1 ? 'visible' : ''}`}>
-                    no likes. no performance.
+                    No metrics.
                 </p>
                 <p className={`line ${step >= 2 ? 'visible' : ''}`}>
-                    just presence.
+                    Real-time presence.
                 </p>
                 <div className={`usage-guide ${step >= 3 ? 'visible' : ''}`}>
-                    <p>6 people per moment.</p>
-                    <p>messages fade.</p>
-                    <p>silence is shared.</p>
+                    <p>Limit: 6 users.</p>
+                    <p>Ephemeral messaging.</p>
+                    <p>Shared state.</p>
                 </div>
 
                 <div className={`onboarding-actions ${step >= 3 ? 'visible' : ''}`}>
                     <button className="enter-button" onClick={onEnter}>
-                        i am here
+                        Enter Session
                     </button>
                     <button className="sky-button" onClick={onViewSky}>
-                        look up ✨
+                        Graph
                     </button>
                     <button className="earth-button" onClick={onViewEchoes}>
-                        look down 🌍
+                        Radar
                     </button>
 
                 </div>

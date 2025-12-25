@@ -58,8 +58,8 @@
     # Server: http://localhost:3000
     ```
 
-## 📱 Progressive Web App (PWA)
+## Progressive Web App (PWA)
 This application is PWA-ready. Add it to your home screen for the full immersive experience (removes browser bars, enables full-screen).
 
-## 📄 License
-MIT License. Created with ❤️ for the Vibe Coding project.
+## License
+MIT License.
