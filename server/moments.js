@@ -1,5 +1,8 @@
 import { randomUUID } from 'crypto'
+import Sentiment from 'sentiment'
 import { recordMomentStart, recordMomentEnd, recordEncounter, updateEncounter } from './database.js'
+
+const sentiment = new Sentiment()
 
 const moments = new Map()
 const MOMENT_DURATION = 15 * 60 * 1000 // 15 minutes
@@ -14,8 +17,13 @@ export function createMoment() {
         messages: [],
         createdAt: now,
         endsAt: now + MOMENT_DURATION,
+        lastMessageAt: null, // Track silence
         timer: null,
-        encounterTimers: new Map()
+        encounterTimers: new Map(),
+        emotionalState: {
+            score: 0, // Moving average (-5 to +5)
+            mood: 'neutral' // neutral, warm, calm, cool
+        }
     }
 
     // Record moment start
@@ -103,18 +111,34 @@ export function endMoment(momentId) {
     return moment.users
 }
 
-export function addMessage(momentId, deviceId, text) {
+export function addMessage(momentId, deviceId, messageData) {
     const moment = moments.get(momentId)
     if (!moment) return null
 
     const message = {
         id: randomUUID(),
         deviceId,
-        text,
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        ...(typeof messageData === 'string' ? { text: messageData, type: 'text' } : messageData)
     }
 
     moment.messages.push(message)
+    moment.lastMessageAt = Date.now() // Update silence tracker
+
+    // Calculate sentiment if text message
+    if (message.text) {
+        const result = sentiment.analyze(message.text)
+        // Update moving average (heavy weight on new message)
+        const currentScore = moment.emotionalState.score
+        const newScore = (currentScore * 0.7) + (result.score * 0.3)
+
+        moment.emotionalState.score = newScore
+
+        // Determine mood based on score
+        if (newScore > 1) moment.emotionalState.mood = 'warm'      // Positive
+        else if (newScore < -1) moment.emotionalState.mood = 'cool' // Negative/Melancholy
+        else if (Math.abs(newScore) <= 1) moment.emotionalState.mood = 'neutral' // Balanced
+    }
 
     // Auto-delete message after 30 seconds (client-side fade)
     // Server keeps for full moment duration for late joiners
@@ -131,12 +155,31 @@ export function getAllMoments() {
 }
 
 export function getOrCreateActiveMoment() {
-    // Get the first active moment or create a new one
+    const MOMENT_CAPACITY = 6 // Maximum people per moment
+
+    // Get all active moments
     const activeMoments = getAllMoments()
 
-    if (activeMoments.length > 0) {
-        return activeMoments[0]
+    // Find a moment that's not full
+    for (const moment of activeMoments) {
+        if (moment.users.size < MOMENT_CAPACITY) {
+            return moment
+        }
     }
 
+    // All moments are full, create a new one
     return createMoment()
+}
+
+export function getSilenceDuration(momentId) {
+    const moment = moments.get(momentId)
+    if (!moment) return 0
+
+    // If no messages yet, silence duration is time since moment started
+    if (!moment.lastMessageAt) {
+        return Math.floor((Date.now() - moment.createdAt) / 1000)
+    }
+
+    // Otherwise, time since last message
+    return Math.floor((Date.now() - moment.lastMessageAt) / 1000)
 }

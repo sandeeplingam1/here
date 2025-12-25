@@ -1,0 +1,25 @@
+.exit-ritual {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-primary);
+    z-index: 1000;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.exit-ritual.fading-out {
+    animation: fadeOut 1s ease forwards;
+}
+
+.exit-message {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    animation: floatIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}

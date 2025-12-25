@@ -1,91 +1,156 @@
 import { useState, useEffect } from 'react'
-import { io } from 'socket.io-client'
-import LandingScreen from './components/LandingScreen'
+import { v4 as uuidv4 } from 'uuid'
+import io from 'socket.io-client'
 import MomentView from './components/MomentView'
+import Onboarding from './components/Onboarding'
+import SkyScene from './components/SkyScene'
+import DreamState from './components/DreamState'
+import EchoRadar from './components/EchoRadar'
+import { useConstellation } from './hooks/useConstellation'
 
-// Get or create anonymous device ID
-function getDeviceId() {
-    let deviceId = localStorage.getItem('deviceId')
-    if (!deviceId) {
-        deviceId = crypto.randomUUID()
-        localStorage.setItem('deviceId', deviceId)
-    }
-    return deviceId
-}
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
 function App() {
     const [socket, setSocket] = useState(null)
-    const [deviceId] = useState(getDeviceId())
-    const [presenceCount, setPresenceCount] = useState(0)
-    const [currentMoment, setCurrentMoment] = useState(null)
+    const [deviceId, setDeviceId] = useState(null)
+    const [moment, setMoment] = useState(null)
     const [presences, setPresences] = useState([])
+    const [showOnboarding, setShowOnboarding] = useState(true)
+    const [viewingSky, setViewingSky] = useState(false)
+    const [viewingEchoes, setViewingEchoes] = useState(false)
+    const [appMode, setAppMode] = useState('day') // 'day' | 'dream'
+
+    // Track constellations
+    const stars = useConstellation(presences);
 
     useEffect(() => {
-        // Connect to server
-        const newSocket = io('http://localhost:3001', {
-            auth: { deviceId }
-        })
+        // Theme updater based on time
+        const updateTimeOfDay = () => {
+            const hour = new Date().getHours()
+            const body = document.body
+            body.classList.remove('time-morning', 'time-afternoon', 'time-evening', 'time-night')
 
-        newSocket.on('connect', () => {
-            console.log('Connected to server')
-        })
+            if (hour >= 5 && hour < 12) {
+                body.classList.add('time-morning')
+            } else if (hour >= 17 && hour < 22) {
+                body.classList.add('time-evening')
+            } else if (hour >= 22 || hour < 6) {
+                body.classList.add('time-night')
+                // Auto-switch to dream mode at night if initializing?
+                // Let's just default setAppMode if it's the first load
+            }
+        }
+        updateTimeOfDay()
 
-        newSocket.on('presence:update', (data) => {
-            setPresenceCount(data.count)
-            setPresences(data.users || [])
-        })
+        // Set initial mode based on time (if late night)
+        const h = new Date().getHours()
+        if (h >= 22 || h < 6) {
+            setAppMode('dream')
+        }
 
-        newSocket.on('moment:joined', (moment) => {
-            setCurrentMoment(moment)
-        })
+        const interval = setInterval(updateTimeOfDay, 60 * 60 * 1000)
+        return () => clearInterval(interval)
+    }, [])
 
-        newSocket.on('moment:ended', () => {
-            setCurrentMoment(null)
-        })
+    useEffect(() => {
+        let id = localStorage.getItem('here_device_id')
+        if (!id) {
+            id = uuidv4()
+            localStorage.setItem('here_device_id', id)
+        }
+        setDeviceId(id)
 
+        const newSocket = io(API_URL, {
+            query: { deviceId: id }
+        })
         setSocket(newSocket)
 
-        return () => {
-            newSocket.close()
-        }
-    }, [deviceId])
+        newSocket.on('moment:state', (state) => {
+            setMoment(state.moment)
+            setPresences(state.presences)
+        })
 
-    const handleJoinMoment = () => {
+        newSocket.on('presence:update', (updatedPresences) => {
+            setPresences(updatedPresences)
+        })
+
+        return () => newSocket.close()
+    }, [])
+
+    const handleEnterMoment = () => {
         if (socket) {
             socket.emit('moment:join')
+            setShowOnboarding(false)
         }
     }
 
     const handleLeaveMoment = () => {
-        if (socket && currentMoment) {
-            socket.emit('moment:leave', currentMoment.id)
-            setCurrentMoment(null)
+        if (socket) {
+            socket.emit('moment:leave')
+            setMoment(null)
+            setShowOnboarding(true)
         }
     }
 
-    if (!socket) {
+    if (viewingSky) {
         return (
-            <div style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
-                <p>connecting...</p>
-            </div>
+            <SkyScene
+                constellationData={stars}
+                onClose={() => setViewingSky(false)}
+            />
+        )
+    }
+
+    if (viewingEchoes && socket) {
+        return (
+            <EchoRadar
+                socket={socket}
+                onClose={() => setViewingEchoes(false)}
+            />
+        )
+    }
+
+    if (showOnboarding) {
+        return (
+            <Onboarding
+                onEnter={handleEnterMoment}
+                onViewSky={() => setViewingSky(true)}
+                onViewEchoes={() => setViewingEchoes(true)}
+            />
+        )
+    }
+
+    // Render Dream State if mode is dream
+    if (appMode === 'dream' && socket && moment) {
+        // Dynamic import to avoid circular dep if needed, but standard import top level is fine
+        // We need to import DreamState at top
+        return (
+            <DreamState
+                socket={socket}
+                momentId={moment.id}
+                presences={presences}
+                deviceId={deviceId}
+                onWake={() => setAppMode('day')}
+            />
         )
     }
 
     return (
-        <div className="app">
-            {!currentMoment ? (
-                <LandingScreen
-                    presenceCount={presenceCount}
-                    onJoin={handleJoinMoment}
-                />
-            ) : (
+        <div className="app-container">
+            {socket && moment ? (
                 <MomentView
                     socket={socket}
-                    moment={currentMoment}
+                    moment={moment}
                     presences={presences}
                     deviceId={deviceId}
                     onLeave={handleLeaveMoment}
+                    onSwitchMode={(mode) => setAppMode(mode)}
                 />
+            ) : (
+                <div className="loading-screen">
+                    <div className="spinner"></div>
+                    <p>listening for a moment...</p>
+                </div>
             )}
         </div>
     )

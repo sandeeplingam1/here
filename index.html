@@ -1,26 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>here</title>
-    <style>
-      :root {
-        --bg-primary: #f7f5f3;
-        --bg-secondary: #ffffff;
-        --text-primary: #3a3a3a;
-        --text-secondary: #7a7a7a;
-        --text-tertiary: #a8a8a8;
-        --accent-soft: #8b9dc3;
-        --accent-softer: #c4d0e3;
-        --border-subtle: #e8e6e4;
-        --presence-dot: #6b7b9a;
-        --familiar-glow: #9dabc4;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- PWA Meta Tags -->
+  <meta name="description" content="A social space without identity performance. Presence over content." />
+  <meta name="theme-color" content="#8b9dc3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Here" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://here-app.com/">
+  <meta property="og:title" content="here.">
+  <meta property="og:description" content="A space for presence. No history, no likes, just being.">
+  <meta property="og:image" content="https://i.imgur.com/placeholder-preview.png">
+  <!-- TODO: Replace with actual screenshot -->
+
+  <title>here</title>
+  <style>
+    :root {
+      /* Default/afternoon colors */
+      --bg-primary: #f7f5f3;
+      --bg-secondary: #ffffff;
+      --text-primary: #3a3a3a;
+      --text-secondary: #7a7a7a;
+      --text-tertiary: #a8a8a8;
+      --accent-soft: #8b9dc3;
+      --accent-softer: #c4d0e3;
+      --border-subtle: #e8e6e4;
+      --presence-dot: #6b7b9a;
+      --familiar-glow: #9dabc4;
+    }
+
+    /* Morning: 6am-12pm - Warm tones */
+    body.time-morning {
+      --bg-primary: #f9f7f5;
+      --bg-secondary: #fffefb;
+      --text-primary: #3a3632;
+      --accent-soft: #a89b7c;
+      --accent-softer: #d4cbb8;
+      --border-subtle: #ebe7e0;
+    }
+
+    /* Evening: 6pm-10pm - Cool blues */
+    body.time-evening {
+      --bg-primary: #f5f6f9;
+      --bg-secondary: #fafbff;
+      --text-primary: #35373a;
+      --accent-soft: #7a8b9d;
+      --accent-softer: #c4cfd9;
+      --border-subtle: #e4e8ed;
+    }
+
+    /* Night: 10pm-6am - Deeper muted */
+    body.time-night {
+      --bg-primary: #f3f3f5;
+      --bg-secondary: #fafafc;
+      --text-primary: #383838;
+      --text-secondary: #727272;
+      --accent-soft: #7a7a8a;
+      --accent-softer: #bebec8;
+      --border-subtle: #e6e6ea;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('/sw.js')
+          .then((registration) => {
+            console.log('Service Worker registered:', registration)
+          })
+          .catch((error) => {
+            console.log('Service Worker registration failed:', error)
+          })
+      })
+    }
+  </script>
+</body>
+
 </html>

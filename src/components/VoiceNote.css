@@ -1,0 +1,118 @@
+.voice-note-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.record-button {
+    padding: 10px 16px;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+}
+
+.record-button:hover {
+    background-color: var(--accent-softer);
+    transform: scale(1.05);
+}
+
+.record-button:active {
+    transform: scale(0.95);
+}
+
+.recording-active {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeIn 0.3s ease;
+}
+
+.recording-indicator {
+    color: #ff4444;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.recording-indicator.pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.stop-button,
+.cancel-button {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.stop-button {
+    background-color: var(--accent-soft);
+    color: white;
+}
+
+.cancel-button {
+    opacity: 0.7;
+}
+
+/* Voice message display */
+.voice-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background-color: var(--bg-primary);
+    max-width: 300px;
+}
+
+.voice-message.own {
+    background-color: var(--accent-softer);
+}
+
+.voice-play-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--accent-soft);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.voice-play-button:hover {
+    transform: scale(1.1);
+}
+
+.voice-play-button:active {
+    transform: scale(0.95);
+}
+
+.voice-waveform {
+    flex: 1;
+    height: 24px;
+    background: linear-gradient(90deg,
+            var(--accent-soft) 0%,
+            var(--accent-soft) var(--progress, 0%),
+            var(--border-subtle) var(--progress, 0%),
+            var(--border-subtle) 100%);
+    border-radius: 12px;
+}
+
+.voice-duration {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}

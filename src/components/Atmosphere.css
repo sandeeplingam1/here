@@ -1,0 +1,48 @@
+.atmosphere-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    transition: background 30s ease-in-out;
+    opacity: 0.6;
+}
+
+/* Base Neutral (Airy) */
+.atmosphere-layer.neutral {
+    background: radial-gradient(circle at 50% 50%,
+            rgba(255, 255, 255, 0.5) 0%,
+            transparent 80%);
+}
+
+/* Warm (Joy/Connection) - Soft apricot/blush */
+.atmosphere-layer.warm {
+    background: radial-gradient(circle at 50% 50%,
+            rgba(255, 230, 210, 0.4) 0%,
+            rgba(255, 215, 200, 0.2) 60%,
+            transparent 90%);
+}
+
+/* Cool (Melancholy/Deep) - Muted lavender/grey */
+.atmosphere-layer.cool {
+    background: radial-gradient(circle at 50% 50%,
+            rgba(220, 225, 240, 0.4) 0%,
+            rgba(200, 210, 230, 0.2) 60%,
+            transparent 90%);
+}
+
+/* Calm (Balanced) - Gentle teal/slate */
+.atmosphere-layer.calm {
+    background: radial-gradient(circle at 50% 50%,
+            rgba(210, 235, 235, 0.4) 0%,
+            rgba(200, 225, 225, 0.2) 60%,
+            transparent 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atmosphere-layer {
+        transition: background 0s;
+    }
+}

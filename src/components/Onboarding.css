@@ -1,0 +1,103 @@
+.onboarding-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: opacity 0.8s ease;
+}
+
+.onboarding-container.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.onboarding-content {
+    text-align: center;
+    max-width: 600px;
+    padding: 32px;
+}
+
+.line {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s ease, transform 1s ease;
+    font-weight: 300;
+}
+
+.line.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.action-area {
+    margin-top: 48px;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.action-area.visible {
+    opacity: 1;
+}
+
+.onboarding-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.enter-button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-primary);
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    width: 200px;
+}
+
+.enter-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    letter-spacing: 1px;
+}
+
+.sky-button {
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+}
+
+.sky-button:hover {
+    opacity: 1;
+    color: var(--text-secondary);
+    transform: translateY(-1px);
+}
+
+.hint {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    font-style: italic;
+    font-weight: 300;
+}

@@ -1,0 +1,158 @@
+.echo-radar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #0a0a12;
+    z-index: 2000;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.close-radar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.radar-header {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.radar-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.radar-header p {
+    margin: 4px 0 12px;
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
+.gps-status {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.gps-status.good {
+    background: rgba(0, 255, 100, 0.2);
+    color: #00ffaa;
+}
+
+.gps-status.bad {
+    background: rgba(255, 50, 50, 0.2);
+    color: #ff5555;
+}
+
+.radar-view {
+    margin: 30px 0;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10, 10, 20, 1) 0%, rgba(20, 20, 35, 1) 100%);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.echo-list {
+    flex: 1;
+    width: 100%;
+    max-width: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.empty-state {
+    text-align: center;
+    opacity: 0.3;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.echo-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 2px solid #00ffaa;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 0 8px 8px 0;
+}
+
+.echo-card p {
+    margin: 0 0 4px;
+    font-size: 1rem;
+}
+
+.echo-meta {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+.radar-actions {
+    width: 100%;
+    max-width: 400px;
+}
+
+.drop-button {
+    width: 100%;
+    background: white;
+    color: black;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.drop-form {
+    display: flex;
+    gap: 8px;
+}
+
+.drop-form input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 10px 16px;
+    color: white;
+    outline: none;
+}
+
+.drop-form button[type="submit"] {
+    background: #00ffaa;
+    color: black;
+    border: none;
+    padding: 0 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.drop-form button[type="button"] {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
