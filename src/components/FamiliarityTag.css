@@ -1,0 +1,7 @@
+.familiarity-tag {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    font-style: italic;
+    letter-spacing: 0.01em;
+    opacity: 0.8;
+}
